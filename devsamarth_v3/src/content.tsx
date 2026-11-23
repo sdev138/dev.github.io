@@ -142,6 +142,12 @@ const dataportfolio = [
     url: "https://www.five9.com/platform/self-service-and-engagement/agent-assist",
   },
   {
+    title: "SwarmWatch",
+    description: "AI powered platform that monitors, identifies, and determines malicious intents or COT (Chain-of-Thought) that is present in an AI Agent. Simply give your agent a \"mission\" (company or personal) and have the agent operate. SwarmWatch will track your agents behavior and thoughts and flag anything out of the ordinary.",
+    technologies: ["Java, RxJava, SpringBoot, Typescript, Google Cloud Platform, CSS"],
+    url: "https://swarmwatch-857722055427.us-central1.run.app/",
+  },
+  {
     title: "DEVim",
     description:
       "A custom neovim distribution with a focus on developer experience and productivity.",
