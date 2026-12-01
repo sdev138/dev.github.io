@@ -161,7 +161,7 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        {path === "/" ? <span>Samarth Dev</span> : (
+        {path === "/" ? <span>Sam Dev</span> : (
           <a href={post ? "/blog" : "/"}>
             <span aria-hidden="true">← </span>{post ? "Back to blog" : "Back home"}
           </a>

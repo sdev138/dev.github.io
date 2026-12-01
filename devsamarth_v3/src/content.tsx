@@ -1,14 +1,14 @@
-import cv from "./assets/resume/Samarth_Dev_Product_Manager_Resume.pdf";
+import cv from "./assets/resume/Sam_Dev_Resume.pdf";
 
-const logoText = "Samarth Dev";
+const logoText = "Sam Dev";
 
 const meta = {
-  title: "Samarth Dev",
+  title: "Sam Dev",
   description: "Product Manager & Product Builder",
 };
 
 const introdata = {
-  title: "Samarth Dev",
+  title: "Sam Dev",
   title2: "Product Manager",
   description:
     "Currently building multiple products. Previously worked at Five9 as a PM and SWE handling their AI Products. At AGI Inc. I built out their entire infra for training and distilling models, and at AstroSeed I built a recognition agent that can calculate the health of a plant and deployed it to a drone.",
@@ -24,7 +24,6 @@ const links = [
   { label: "GitHub", href: "https://github.com/sdev138" },
   { label: "GitLab", href: "https://gitlab.com/samarthdev138" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/samarth-dev" },
-  { label: "Bluesky", href: "https://bsky.app/profile/samarthdev.bsky.social" },
   { label: "Twitter", href: "https://x.com/chinnu_chan_" },
   {
     label: "Google Scholar",
@@ -196,7 +195,6 @@ const contactConfig = {
   github: "https://github.com/sdev138",
   linkedin: "https://www.linkedin.com/in/samarth-dev/",
   twitter: "",
-  bluesky: "",
   gscholar: "",
   cv: "",
   description: "Feel free to contact me and keep in touch ✌🏾",
@@ -206,7 +204,6 @@ const socialprofils = {
   github: "https://github.com/sdev138",
   linkedin: "https://www.linkedin.com/in/samarth-dev/",
   scholar: "https://scholar.google.com/citations?user=ByJ5jz4AAAAJ&hl=en",
-  bluesky: "",
   twitter: "",
 };
 

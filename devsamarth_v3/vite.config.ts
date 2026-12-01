@@ -147,7 +147,7 @@ function markdownPages(): Plugin {
         const html = template
           .replace(
             /<title>.*?<\/title>/,
-            () => `<title>${escapeHtml(page.title)} — Samarth Dev</title>`,
+            () => `<title>${escapeHtml(page.title)} — Sam Dev</title>`,
           )
           .replace(
             /<meta name="description" content="[^"]*"\s*\/?\s*>/,
