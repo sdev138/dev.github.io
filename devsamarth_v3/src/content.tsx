@@ -9,7 +9,7 @@ const meta = {
 
 const introdata = {
   title: "Sam Dev",
-  title2: "Product Manager",
+  title2: "Product",
   description:
     "Currently building multiple products. Previously worked at Five9 as a PM and SWE handling their AI Products. At AGI Inc. I built out their entire infra for training and distilling models, and at AstroSeed I built a recognition agent that can calculate the health of a plant and deployed it to a drone.",
   description2:
@@ -118,6 +118,14 @@ const dataportfolio = [
       "Java, RxJava, React, JavaScript, SpringBoot, Llama AI, Gemini, Claude, GPT",
     ],
     url: "https://www.five9.com/platform/insights-and-analytics/ai-insights",
+  },
+  {
+    title: "XI-Coach, Psyche AI",
+    description: "Educational tool for medical students training in therapy, to practice their craft before seeing a patient in-person.",
+    technologies: [
+      "ElevenLabs, Python, NextJS, TypeScript, React"
+    ],
+    url: "https://psyche-web-five.vercel.app/",
   },
   {
     title: "GenAI Studio",
