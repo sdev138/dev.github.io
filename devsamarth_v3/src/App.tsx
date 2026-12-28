@@ -38,37 +38,24 @@ function App() {
     description: post?.description ?? "This page doesn't seem to be here.",
   };
 
-  const jump = useCallback(async () => {
+  const jump = useCallback(() => {
     animation.current?.cancel();
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const next = cube.current?.animate(
+    animation.current = cube.current?.animate(
       [
         { transform: "translateY(0)", easing: "cubic-bezier(.2,.7,.3,1)" },
         { transform: "translateY(-28px)", offset: 0.42, easing: "cubic-bezier(.6,0,.9,.5)" },
         { transform: "translateY(0)" },
       ],
       { duration: 320 },
-    );
-    if (!next) return true;
-    animation.current = next;
-    try {
-      await next.finished;
-      return true;
-    } catch {
-      // A newer navigation replaced this jump.
-      return false;
-    } finally {
-      if (animation.current === next) animation.current = null;
-    }
+    ) ?? null;
   }, []);
 
   useEffect(() => {
     const onPopState = () => {
-      const destination = currentPath();
-      void jump().then((landed) => {
-        if (landed) setPath(destination);
-      });
+      setPath(currentPath());
+      jump();
     };
     window.addEventListener("popstate", onPopState);
     return () => {
@@ -104,19 +91,17 @@ function App() {
       destination.pathname === window.location.pathname && destination.hash) return;
 
     event.preventDefault();
-    void jump().then((landed) => {
-      if (!landed) return;
-      const localPage = destination.origin === window.location.origin &&
-        !/\.[^/]+$/.test(destination.pathname);
-      if (localPage) {
-        if (destination.href !== window.location.href) {
-          window.history.pushState(null, "", destination.href);
-        }
-        setPath(currentPath());
-      } else {
-        window.location.assign(destination.href);
+    jump();
+    const localPage = destination.origin === window.location.origin &&
+      !/\.[^/]+$/.test(destination.pathname);
+    if (localPage) {
+      if (destination.href !== window.location.href) {
+        window.history.pushState(null, "", destination.href);
       }
-    });
+      setPath(currentPath());
+    } else {
+      window.location.assign(destination.href);
+    }
   }
 
   return (
