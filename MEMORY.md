@@ -1,5 +1,13 @@
 # Memory
 
+2026-12-27 — Immediate navigation with cube animation
+---
+
+- Samarth requested links navigate immediately while the cube jump animation plays, instead of waiting for the animation to finish.
+- Changed `jump()` in `devsamarth_v3/src/App.tsx` to fire-and-forget; link clicks and `popstate` now update the route immediately and trigger the animation alongside navigation. Reduced-motion behavior unchanged.
+- Committed on branch `rename-blog-writing-opencode`; existing footer change (`Sam Dev` → `Samarth Dev`) preserved.
+- Verification: `bun run lint` and `bun run build` passed.
+
 2026-12-27 — Rename Blog to Writing
 ---
 
