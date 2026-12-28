@@ -1,5 +1,13 @@
 # Memory
 
+2026-12-27 — Rename Blog to Writing
+---
+
+- Samarth requested replacing "Blog" with "Writing" across the site while leaving blog posts untouched. Scope confirmed: UI labels and URLs.
+- Updated nav, page title/meta, footer back link, routes (`/blog` → `/writing`, `/blog/<slug>` → `/writing/<slug>`), component names (`Blog`/`BlogPost` → `Writing`/`WritingPost`), static route generation, and README route example. Post markdown files were not edited.
+- Committed as `83034a9` on branch `rename-blog-writing-opencode` (branched from `main`; not merged). Existing uncommitted footer change (`Sam Dev` → `Samarth Dev`) was preserved in the working tree.
+- Verification: `bun run lint` and `bun run build` passed; `dist/writing/index.html` and `dist/writing/welcome/index.html` generated.
+
 2026-11-05 — Website design reference
 ---
 
