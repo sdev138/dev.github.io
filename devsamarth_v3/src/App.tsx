@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import posts from "virtual:posts";
 import { introdata, meta } from "./content";
-import { Home, Work, Products, Blog, BlogPost, NotFound } from "./pages";
+import { Home, Work, Products, Writing, WritingPost, NotFound } from "./pages";
 import "./App.css";
 
 const navigation = [
   { href: "/", label: "Home" },
   { href: "/work", label: "Work" },
   { href: "/products", label: "Products" },
-  { href: "/blog", label: "Blog" },
+  { href: "/writing", label: "Writing" },
 ];
 
 const currentPath = () => window.location.pathname.replace(/\/+$/, "") || "/";
@@ -18,7 +18,7 @@ function App() {
   const cube = useRef<HTMLDivElement>(null);
   const animation = useRef<Animation | null>(null);
   const previousPath = useRef(path);
-  const post = posts.find((entry) => path === `/blog/${entry.slug}`);
+  const post = posts.find((entry) => path === `/writing/${entry.slug}`);
   const page = {
     "/": { title: introdata.title, description: introdata.title2 },
     "/work": {
@@ -29,8 +29,8 @@ function App() {
       title: "Products",
       description: "Products, projects, tools, and things I've built along the way.",
     },
-    "/blog": {
-      title: "Blog",
+    "/writing": {
+      title: "Writing",
       description: "What I'm working, learning, and thinking about.",
     },
   }[path] ?? {
@@ -38,37 +38,24 @@ function App() {
     description: post?.description ?? "This page doesn't seem to be here.",
   };
 
-  const jump = useCallback(async () => {
+  const jump = useCallback(() => {
     animation.current?.cancel();
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const next = cube.current?.animate(
+    animation.current = cube.current?.animate(
       [
         { transform: "translateY(0)", easing: "cubic-bezier(.2,.7,.3,1)" },
         { transform: "translateY(-28px)", offset: 0.42, easing: "cubic-bezier(.6,0,.9,.5)" },
         { transform: "translateY(0)" },
       ],
       { duration: 320 },
-    );
-    if (!next) return true;
-    animation.current = next;
-    try {
-      await next.finished;
-      return true;
-    } catch {
-      // A newer navigation replaced this jump.
-      return false;
-    } finally {
-      if (animation.current === next) animation.current = null;
-    }
+    ) ?? null;
   }, []);
 
   useEffect(() => {
     const onPopState = () => {
-      const destination = currentPath();
-      void jump().then((landed) => {
-        if (landed) setPath(destination);
-      });
+      setPath(currentPath());
+      jump();
     };
     window.addEventListener("popstate", onPopState);
     return () => {
@@ -104,19 +91,17 @@ function App() {
       destination.pathname === window.location.pathname && destination.hash) return;
 
     event.preventDefault();
-    void jump().then((landed) => {
-      if (!landed) return;
-      const localPage = destination.origin === window.location.origin &&
-        !/\.[^/]+$/.test(destination.pathname);
-      if (localPage) {
-        if (destination.href !== window.location.href) {
-          window.history.pushState(null, "", destination.href);
-        }
-        setPath(currentPath());
-      } else {
-        window.location.assign(destination.href);
+    jump();
+    const localPage = destination.origin === window.location.origin &&
+      !/\.[^/]+$/.test(destination.pathname);
+    if (localPage) {
+      if (destination.href !== window.location.href) {
+        window.history.pushState(null, "", destination.href);
       }
-    });
+      setPath(currentPath());
+    } else {
+      window.location.assign(destination.href);
+    }
   }
 
   return (
@@ -156,14 +141,14 @@ function App() {
         {path === "/" ? <Home /> :
           path === "/work" ? <Work /> :
             path === "/products" ? <Products /> :
-              path === "/blog" ? <Blog /> :
-                post ? <BlogPost post={post} /> : <NotFound />}
+              path === "/writing" ? <Writing /> :
+                post ? <WritingPost post={post} /> : <NotFound />}
       </main>
 
       <footer className="site-footer">
-        {path === "/" ? <span>Sam Dev</span> : (
-          <a href={post ? "/blog" : "/"}>
-            <span aria-hidden="true">← </span>{post ? "Back to blog" : "Back home"}
+        {path === "/" ? <span>Samarth Dev</span> : (
+          <a href={post ? "/writing" : "/"}>
+            <span aria-hidden="true">← </span>{post ? "Back to writing" : "Back home"}
           </a>
         )}
         <a href="mailto:samarthdev138@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>

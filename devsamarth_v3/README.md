@@ -76,7 +76,7 @@ Paragraphs, lists, links, images, quotes, code blocks, and tables are supported.
 - `draft: true` excludes the post from both the site bundle and generated routes.
   Set it to `false` (or remove it) to publish.
 - The filename becomes the slug after removing the optional date prefix and
-  `.md`: the example above is available at `/blog/my-first-post`.
+  `.md`: the example above is available at `/writing/my-first-post`.
 - Slugs use lowercase letters, numbers, and single hyphens. Slugs must be unique.
 - Posts appear newest first; ties are ordered by slug. Invalid metadata produces
   a build error naming the file.
