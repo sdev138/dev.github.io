@@ -130,13 +130,13 @@ function markdownPages(): Plugin {
           description: "Projects, tools, and things I've built along the way.",
         },
         {
-          route: "blog",
-          title: "Blog",
+          route: "writing",
+          title: "Writing",
           description:
             "Notes on what I'm working on, learning, and thinking about.",
         },
         ...readPosts().map((post) => ({
-          route: `blog/${post.slug}`,
+          route: `writing/${post.slug}`,
           title: post.title,
           description: post.description,
         })),

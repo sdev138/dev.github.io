@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import posts from "virtual:posts";
 import { introdata, meta } from "./content";
-import { Home, Work, Products, Blog, BlogPost, NotFound } from "./pages";
+import { Home, Work, Products, Writing, WritingPost, NotFound } from "./pages";
 import "./App.css";
 
 const navigation = [
   { href: "/", label: "Home" },
   { href: "/work", label: "Work" },
   { href: "/products", label: "Products" },
-  { href: "/blog", label: "Blog" },
+  { href: "/writing", label: "Writing" },
 ];
 
 const currentPath = () => window.location.pathname.replace(/\/+$/, "") || "/";
@@ -18,7 +18,7 @@ function App() {
   const cube = useRef<HTMLDivElement>(null);
   const animation = useRef<Animation | null>(null);
   const previousPath = useRef(path);
-  const post = posts.find((entry) => path === `/blog/${entry.slug}`);
+  const post = posts.find((entry) => path === `/writing/${entry.slug}`);
   const page = {
     "/": { title: introdata.title, description: introdata.title2 },
     "/work": {
@@ -29,8 +29,8 @@ function App() {
       title: "Products",
       description: "Products, projects, tools, and things I've built along the way.",
     },
-    "/blog": {
-      title: "Blog",
+    "/writing": {
+      title: "Writing",
       description: "What I'm working, learning, and thinking about.",
     },
   }[path] ?? {
@@ -156,14 +156,14 @@ function App() {
         {path === "/" ? <Home /> :
           path === "/work" ? <Work /> :
             path === "/products" ? <Products /> :
-              path === "/blog" ? <Blog /> :
-                post ? <BlogPost post={post} /> : <NotFound />}
+              path === "/writing" ? <Writing /> :
+                post ? <WritingPost post={post} /> : <NotFound />}
       </main>
 
       <footer className="site-footer">
         {path === "/" ? <span>Sam Dev</span> : (
-          <a href={post ? "/blog" : "/"}>
-            <span aria-hidden="true">← </span>{post ? "Back to blog" : "Back home"}
+          <a href={post ? "/writing" : "/"}>
+            <span aria-hidden="true">← </span>{post ? "Back to writing" : "Back home"}
           </a>
         )}
         <a href="mailto:samarthdev138@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>

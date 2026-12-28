@@ -37,7 +37,7 @@ export function Home() {
       {/* <div className="directory" aria-label="Explore the website">
         <a href="/work"><span>Work</span><span className="directory-description">Experience & research</span><span aria-hidden="true">↗</span></a>
         <a href="/products"><span>Products</span><span className="directory-description">Products & open source</span><span aria-hidden="true">↗</span></a>
-        <a href="/blog"><span>Blog</span><span className="directory-description">Notes & writing</span><span aria-hidden="true">↗</span></a>
+        <a href="/writing"><span>Writing</span><span className="directory-description">Notes & writing</span><span aria-hidden="true">↗</span></a>
       </div> */}
     </div>
   );
@@ -113,12 +113,12 @@ export function Products() {
   );
 }
 
-export function Blog() {
+export function Writing() {
   return posts.length ? (
     <ol className="post-list">
       {posts.map((post) => (
         <li key={post.slug}>
-          <a className="post-link" href={`/blog/${post.slug}`}>
+          <a className="post-link" href={`/writing/${post.slug}`}>
             <div>
               <h2>{post.title}</h2>
               {post.description && <p>{post.description}</p>}
@@ -138,7 +138,7 @@ export function Blog() {
   );
 }
 
-export function BlogPost({ post }: { post: Post }) {
+export function WritingPost({ post }: { post: Post }) {
   return (
     <article className="post">
       <time className="post-date" dateTime={post.date}>
