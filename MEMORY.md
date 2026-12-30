@@ -1,5 +1,15 @@
 # Memory
 
+2026-12-29 — Replace arrow icons with ArrowIcon component
+---
+
+- Samarth requested replacing the site's UI arrow glyphs (footer "Get in touch", back link, and product page links) with a React + TypeScript port of the supplied Svelte arrow component, matching horizontal vs. diagonal orientations.
+- Added `devsamarth_v3/src/ArrowIcon.tsx` with `ArrowDirection`, module-local `ARROW_ROTATIONS` (kept unexported to satisfy `react-refresh/only-export-components`), `direction` (default `"up-right"`), `size` (default `12`), `className`, and exact SVG geometry, `data-arrow-direction`, `aria-hidden="true"`, and `--arrow-size`. Omitted the Svelte snippet's dashboard-specific `Trend` import and `trendArrowDirection()` helper because `../dashboard/metrics` does not exist here.
+- Replaced footer `←` with `<ArrowIcon direction="left" />` (225° rotation) and footer/product `↗` with `<ArrowIcon direction="up-right" />` (0° rotation) in `devsamarth_v3/src/App.tsx` and `devsamarth_v3/src/pages.tsx`. Left commented-out `.directory` markup and Markdown prose arrows in `2026-09-30-products-soft.md` untouched.
+- Added `svg.arrow-icon` CSS verbatim to `devsamarth_v3/src/App.css`, aligned `.product-title` with `align-items: center`, and styled `.site-footer a` with `display: inline-flex; align-items: center; gap: 4px`.
+- Verification: `bun run lint` and `bun run build` passed with zero errors/warnings. Headless Chromium (`playwright-core`) checked 18 route/viewport combinations (`/`, `/work`, `/products`, `/writing`, `/writing/welcome`, `/missing-route` at 1440px, 390px, and 280px), confirming zero console/page errors, zero overflow, zero leftover `←`/`↗` glyphs, exact 12×12 `svg.arrow-icon` dimensions/orientations/`aria-hidden`/`pointer-events: none`, reloads, history, keyboard Enter, hover color change (`rgba(0, 0, 0, 0.4)` → `rgb(51, 51, 51)`), and reduced motion. Inspected desktop/mobile full-page and zoomed footer/product screenshots; preview server on port 4173 was stopped and confirmed clean.
+- Work done on `rename-blog-writing-opencode-antigravity-replace-arrow-icons`, committed, merged back to `rename-blog-writing-opencode`, and task branch deleted. `main` untouched; not pushed or deployed.
+
 2026-12-27 — Immediate navigation with cube animation
 ---
 

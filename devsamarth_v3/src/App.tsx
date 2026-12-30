@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import posts from "virtual:posts";
 import { introdata, meta } from "./content";
+import { ArrowIcon } from "./ArrowIcon";
 import { Home, Work, Products, Writing, WritingPost, NotFound } from "./pages";
 import "./App.css";
 
@@ -148,10 +149,10 @@ function App() {
       <footer className="site-footer">
         {path === "/" ? <span>Samarth Dev</span> : (
           <a href={post ? "/writing" : "/"}>
-            <span aria-hidden="true">← </span>{post ? "Back to writing" : "Back home"}
+            <ArrowIcon direction="left" />{post ? "Back to writing" : "Back home"}
           </a>
         )}
-        <a href="mailto:samarthdev138@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+        <a href="mailto:samarthdev138@gmail.com">Get in touch<ArrowIcon direction="up-right" /></a>
       </footer>
     </div>
   );

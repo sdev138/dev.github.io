@@ -274,7 +274,7 @@ main:focus,
 }
 .product-title {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 18px;
 }
@@ -437,6 +437,16 @@ main:focus,
   margin-right: 8px;
 }
 
+svg.arrow-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: var(--arrow-size, 12px);
+  height: var(--arrow-size, 12px);
+  overflow: visible;
+  vertical-align: middle;
+  pointer-events: none;
+}
+
 .site-footer {
   display: flex;
   justify-content: space-between;
@@ -449,6 +459,9 @@ main:focus,
   line-height: 1.2;
 }
 .site-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   text-decoration: none;
 }
 .site-footer a:hover {
