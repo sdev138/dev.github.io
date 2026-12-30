@@ -1,6 +1,7 @@
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import posts, { type Post } from "virtual:posts";
+import { ArrowIcon } from "./ArrowIcon";
 import {
   introdata,
   links,
@@ -98,7 +99,7 @@ export function Products() {
           <a className="product" href={project.url}>
             <div className="product-title">
               <h2>{project.title}</h2>
-              <span aria-hidden="true">↗</span>
+              <ArrowIcon direction="up-right" />
             </div>
             <p>{project.description}</p>
             <ul className="technologies" aria-label="Technologies">
