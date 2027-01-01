@@ -24,7 +24,7 @@ const links = [
   { label: "GitHub", href: "https://github.com/sdev138" },
   { label: "GitLab", href: "https://gitlab.com/samarthdev138" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/samarth-dev" },
-  { label: "Twitter", href: "https://x.com/chinnu_chan_" },
+  { label: "X", href: "https://x.com/chinnu_chan_" },
   {
     label: "Google Scholar",
     href: "https://scholar.google.com/citations?user=ByJ5jz4AAAAJ&hl=en",
