@@ -1,5 +1,12 @@
 # Memory
 
+2027-01-01 — Open external links in new tabs
+---
+
+- Samarth requested Products page links and homepage social links open in a new tab; email link and blog/writing links must stay same-tab. CV link also opens in a new tab.
+- Updated `devsamarth_v3/src/pages.tsx`: `Home` contact links add `target="_blank" rel="noopener noreferrer"` for all links except `mailto:`; `Products` card links add `target="_blank" rel="noopener noreferrer"`.
+- Verification: `bun run lint` and `bun run build` passed. Committed on branch `external-links-new-tab-opencode`; `main` untouched.
+
 2026-12-29 — Replace arrow icons with ArrowIcon component
 ---
 
