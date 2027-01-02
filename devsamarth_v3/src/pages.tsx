@@ -29,11 +29,20 @@ export function Home() {
         <p>{introdata.description3}</p>
       </div>
       <ul className="contact-links" aria-label="Find me elsewhere">
-        {links.map(({ label, href }) => (
-          <li key={label}>
-            <a href={href}>{label}</a>
-          </li>
-        ))}
+        {links.map(({ label, href }) => {
+          const external = !href.startsWith("mailto:");
+          return (
+            <li key={label}>
+              <a
+                href={href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+              >
+                {label}
+              </a>
+            </li>
+          );
+        })}
       </ul>
       {/* <div className="directory" aria-label="Explore the website">
         <a href="/work"><span>Work</span><span className="directory-description">Experience & research</span><span aria-hidden="true">↗</span></a>
@@ -96,7 +105,7 @@ export function Products() {
     <ul className="product-list">
       {dataportfolio.map((project) => (
         <li key={project.url}>
-          <a className="product" href={project.url}>
+          <a className="product" href={project.url} target="_blank" rel="noopener noreferrer">
             <div className="product-title">
               <h2>{project.title}</h2>
               <ArrowIcon direction="up-right" />
